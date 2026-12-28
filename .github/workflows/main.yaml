@@ -46,8 +46,23 @@ jobs:
           fi
           chmod +x gradlew
 
-          # KSP 2.3.5 xatosini avtomatik 2.3.6 ga yangilash (agar fayllarda bo'lsa)
           find . -type f \( -name "*.toml" -o -name "*.gradle" -o -name "*.kts" \) -exec sed -i 's/2\.3\.5/2.3.6/g' {} +
+
+      - name: Ensure debug keystore exists
+        run: |
+          KEYSTORE_PATH="/home/runner/work/Or/Or/debug.keystore"
+          if [ ! -f "$KEYSTORE_PATH" ]; then
+            mkdir -p "$(dirname "$KEYSTORE_PATH")"
+            keytool -genkeypair \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
