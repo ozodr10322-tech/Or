@@ -31,7 +31,7 @@ jobs:
 
       - name: Extract MAKSING project
         run: |
-          unzip -o MAKSING_AI_TARTIBLANGAN_NUSXA.zip -d extracted
+          unzip -o MAKSING-celened.zip -d extracted
           ls -la extracted
 
       - name: Locate Android project & Fix KSP 2.3.5 bug
