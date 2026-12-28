@@ -21,7 +21,7 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v3
 
       - name: Install Android SDK packages
         run: |
@@ -34,7 +34,7 @@ jobs:
           unzip -o MAKSING_AI_TARTIBLANGAN_NUSXA.zip -d extracted
           ls -la extracted
 
-      - name: Locate Android project
+      - name: Locate Android project & Fix KSP 2.3.5 bug
         run: |
           if [ -f extracted/gradlew ]; then
             cp -a extracted/. .
@@ -46,10 +46,15 @@ jobs:
           fi
           chmod +x gradlew
 
+          # KSP 2.3.5 xatosini avtomatik 2.3.6 ga yangilash (agar fayllarda bo'lsa)
+          find . -type f \( -name "*.toml" -o -name "*.gradle" -o -name "*.kts" \) -exec sed -i 's/2\.3\.5/2.3.6/g' {} +
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build MAKSING APK
+        env:
+          JAVA_TOOL_OPTIONS: "-Djava.awt.headless=true"
         run: |
           ./gradlew assembleDebug --stacktrace
 
