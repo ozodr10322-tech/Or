@@ -1,0 +1,14 @@
+{
+  "name": "maksing-ai-backend",
+  "version": "2.0.0",
+  "description": "Secure API proxy and Lazy Download resource server for MAKSING AI (Groq, FLUX.1 schnell, OpenStreetMap attribution metadata).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test server.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
